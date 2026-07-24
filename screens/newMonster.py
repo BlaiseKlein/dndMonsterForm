@@ -8,8 +8,11 @@ from textual.validation import Number
 from textual import on
 
 from widgets.AbilityInput import AbilityInput
+from widgets.DamageChecklistInput import DamageChecklistInput
+from widgets.LanguagesInput import LanguagesInput
 from widgets.SkillsInput import SkillsInput
 from widgets.Statinput import Statinput
+from widgets.SavingThrowsInput import SavingThrowsInput
 
 SIZES = [("Tiny", 1), ("Small", 2), ("Medium", 3), ("Large", 4), ("Huge", 5), ("Gargantuan", 6)]
 
@@ -90,41 +93,21 @@ class NewMonsterScreen(Screen):
             yield Statinput("Charisma")
             yield Input(placeholder="Challenge Level", id="challenge", validators=[Number(minimum=0, maximum=100)])
             # Saving throws
-            with Collapsible(title="Saving Throws"):
-                yield Checkbox("Strength")
-                yield Checkbox("Dexterity")
-                yield Checkbox("Constitution")
-                yield Checkbox("Intelligence")
-                yield Checkbox("Wisdom")
-                yield Checkbox("Charisma")
+            yield SavingThrowsInput()
             # Skills
-            # stat_list_nocon = ["Strength", "Dexterity", "Intelligence", "Wisdom", "Charisma"]
-            # with Collapsible(title="Skills", id="skills"):
-            #     for stat in stat_list_nocon:
-            #         with Collapsible(title=stat):
-            #             for skill in skills_dict[stat]:
-            #                 yield Checkbox(skill)
             yield SkillsInput()
             # Resistances
-            with Collapsible(title="Resistances", id="resistances"):
-                for damage_type in damage_types_list:
-                    yield Checkbox(damage_type)
+            yield DamageChecklistInput("Resistances")
             # Immunities
-            with Collapsible(title="Immunities", id="immunities"):
-                for damage_type in damage_types_list:
-                    yield Checkbox(damage_type)
+            yield DamageChecklistInput("Immunities")
             # Vulnerabilities
-            with Collapsible(title="Vulnerabilities", id="vulnerabilities"):
-                for damage_type in damage_types_list:
-                    yield Checkbox(damage_type)
+            yield DamageChecklistInput("Vulnerabilities")
             # Senses
             with Horizontal():
                 yield Input(placeholder="Blindsight Distance", id="blindsight", validators=[Number(minimum=0, maximum=100)])
                 yield Static("Ft.", id="blindsightDistance")
             # Languages
-            with Collapsible(title="Languages", id="languages"):
-                for language in languages:
-                    yield Checkbox(language)
+            yield LanguagesInput()
             # Abilities
             yield AbilityInput()
             # Actions

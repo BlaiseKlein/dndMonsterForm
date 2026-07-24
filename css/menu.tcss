@@ -10,10 +10,11 @@
 
 .form-container {
     layout: grid;
-    grid-size: 1 30;
+    grid-size: 1 255;
     grid-rows: 3;
     align: center middle;
     width: 100%;
+    height: auto;
 }
 
 .menu-container {
