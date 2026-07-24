@@ -65,6 +65,6 @@ Button {
     border: none;
 }
 
-#skills {
-    color: red;
+.collapse-menu {
+    row-span: 6;
 }
