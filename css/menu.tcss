@@ -1,0 +1,69 @@
+.app-title {
+    text-style: bold;
+    color: $text;
+    padding: 1 2;
+    margin: 1 0;
+    text-align: center;
+    background: $primary;
+    width: 50%;
+}
+
+.form-container {
+    layout: grid;
+    grid-size: 1 30;
+    grid-rows: 3;
+    align: center middle;
+    width: 100%;
+}
+
+.menu-container {
+    align: center middle;
+    height: 100%;
+}
+
+.menu-panel {
+    width: 40;
+    border: solid $primary;
+    background: $surface;
+    padding: 1;
+}
+
+.section-header {
+    text-style: bold;
+    background: $secondary;
+    padding: 2 1;
+    margin-bottom: 1;
+    text-align: center;
+}
+
+.statContainer {
+    min-height: 48;
+}
+
+.statHorizontal {
+    layout: grid;
+    grid-size: 2 1;
+    grid-columns: 1fr;
+    min-height: 8;
+}
+
+.statLine {
+    align: center middle;
+    min-height: 8;
+}
+
+.modifier {
+    min-height: 8;
+}
+
+Button {
+    margin: 1 0;
+    padding: 1 2;
+    width: 100%;
+    background: $primary;
+    border: none;
+}
+
+#skills {
+    color: red;
+}
